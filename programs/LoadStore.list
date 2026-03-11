@@ -1,0 +1,3 @@
+ line   address	contents
+    1  00000000  ac060001	sw 1(r0), r6
+    2  00000004  8c150001	lw r21, 1(r0)
