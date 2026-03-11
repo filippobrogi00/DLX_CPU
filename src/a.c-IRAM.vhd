@@ -46,8 +46,8 @@ begin  -- IRam_Bhe
 
     -- Assembly file related constants
     file asm_fp : text;
-    constant FILENAME_ASM_BASIC : string := "/home/dockeruser/DLX/programs/instr_test.asm";   -- modified by script
-    constant FILENAME_ASM_BASIC_LENGTH : integer := 17;          -- modified by script
+    constant FILENAME_ASM_BASIC : string := "/home/dockeruser/DLX/programs/test.asm";   -- modified by script
+    constant FILENAME_ASM_BASIC_LENGTH : integer := 14;          -- modified by script
     variable asm_line : line;
     variable asm_string : string(1 to 3);
     type type_nop_array is array(natural range 0 to FILENAME_ASM_BASIC_LENGTH-1) of std_logic;
@@ -55,8 +55,8 @@ begin  -- IRam_Bhe
 
     -- Memory file related constants
     file mem_fp: text;
-    constant FILENAME_MEM_BASIC : string := "/home/dockeruser/DLX/programs/instr_test.bin.mem"; -- modified by script
-    constant FILENAME_MEM_BASIC_LENGTH : integer := 15;                       -- modified by script
+    constant FILENAME_MEM_BASIC : string := "/home/dockeruser/DLX/programs/test.bin.mem"; -- modified by script
+    constant FILENAME_MEM_BASIC_LENGTH : integer := 6;                       -- modified by script
     variable file_line : line;
     variable tmp_data_u : std_logic_vector(I_SIZE-1 downto 0);
 

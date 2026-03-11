@@ -14,10 +14,11 @@ set -e
 source ./colors.sh     # for print_<color> functions
 source ./vhdl_utils.sh # for using get_vhdl_testbench_entity_and_arch()
 BASE_DIR="$(dirname $(pwd))"
-IRAM_FILE="$BASE_DIR/a.c-IRAM.vhd"
 PROGRAM_DIR="$BASE_DIR/programs"
 TESTBENCH_DIR="$BASE_DIR/test_bench"
 RUN_DIR="$BASE_DIR/run"
+SRC_DIR="$BASE_DIR/src"
+IRAM_FILE="$SRC_DIR/a.c-IRAM.vhd"
 RESULT_PROG="$BASE_DIR/Result.bin.mem"
 ASMFILE=$(echo $1 | sed s/[.].*//g)
 
@@ -67,7 +68,7 @@ sed -i "s#^\(\s*constant\s\+FILENAME_MEM_BASIC_LENGTH\s*:\s*integer\s*:=\s*\).*;
 ##################################
 print_green "############ COMPILATION: ############ "
 # Reset to "sources" dir
-cd $BASE_DIR
+cd $SRC_DIR
 # Create work library
 if [[ -d "work" ]]; then
   vdel -all work
@@ -100,8 +101,7 @@ COMPILE_LIST_DEBUG="
 # Dynamically update simulation time wait statement
 # sed -i "s#^\(\s*constant\s\+TB_WAIT_CYCLES\s*:\s*integer\s*:=\s*\).*;#\1$ASMFILE_LINE_COUNT;#" "$COMPILE_SUBLIST_TB"
 
-# Compile all VHDL files (vcom is Questasim's internal compiler)
-cd $BASE_DIR
+# Compile all VHDL files (vcom is QuestaSim's internal compiler for VHDL files)
 vcom -reportprogress 300 -2008 -work work $COMPILE_LIST_DLX 2>&1 |
   grep -v '^--\sCompiling' | grep -v '^--\sLoading' | sed 's#::>::#Compiled#g' |
   while IFS= read -r line; do
@@ -124,9 +124,8 @@ read tb_entity tb_arch <<<"$(get_vhdl_testbench_entity_and_arch $COMPILE_LIST_DL
 
 # vsim parameters
 SIM_RUNTIME="30ns"
-SESSION_NAME="DLX_Session"
 
-# Spawn a new QuestaSim window (GUI) and make it run
+# Spawn a new QuestaSim window (GUI) running
 # the initialization tcl script vsim_run_sim.do
 vsim "work.$tb_entity($tb_arch)" -t 10ps -voptargs=+acc \
   -do "set RUN_TIME $SIM_RUNTIME; do $RUN_DIR/vsim_run_sim.do" #2>&1 |
@@ -143,3 +142,8 @@ vsim "work.$tb_entity($tb_arch)" -t 10ps -voptargs=+acc \
 ########### CLEAN SIMULATION FILES ###########
 [ -f transcript ] && rm transcript
 [ -f vsim.wlf ] && rm vsim.wlf
+[ -f modelsim.ini ] && rm modelsim.ini
+cd $PROGRAM_DIR
+find . -name "*.bin*" -exec rm {} \;
+find . -name "*.list" -exec rm {} \;
+cd -

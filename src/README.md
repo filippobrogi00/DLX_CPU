@@ -1,3 +1,15 @@
+# DLX CPU
+Simple academic RISC MIPS-like CPU developed during the "Microelectronic Systems" course at Polito.
+
+## Project Structure
+The project is organized as follows:
+
+
+## Technical Details
+
+
+## Compiling and simulating
+
 - The directory "assembler.bin" contains the Perl script and the executable "conv2mem". The former compiles an Assembly program into an executable; the latter converts an executable into a .mem format.
 
 - Apart from the Testbenches, all the .vhd files are pieces of the DLX Processor.
