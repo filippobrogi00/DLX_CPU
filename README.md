@@ -1,8 +1,8 @@
 # DLX CPU
-Simple academic RISC MIPS-like CPU developed during the "Microelectronic Systems" course at Polito.
+Simple educational MIPS-like (RISC), in-order, pipelined CPU developed during the Microelectronic Systems course at Politecnico di Torino.
 
 ## DLX Architecture
-The CPU is organized in a 5-stage (RISC) MIPS-like Datapath, plus a Hardwired Control Unit.
+The CPU is organized in a 5-stage MIPS-like Datapath, plus a Hardwired Control Unit.
 Instruction and Data memories are also included for storing a program and storing results, respectively.
 
 Following are diagrams depicting every portion of the CPU in detail. Each name matches exactly the one used inside VHDL source files.
